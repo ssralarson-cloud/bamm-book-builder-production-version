@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useParams, useNavigate } from '@tanstack/react-router';
 import { ArrowLeft, FileDown, CheckCircle2, AlertCircle, AlertTriangle, Info, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,6 @@ import { exportProjectAsJSON } from '../lib/exportUtils';
 import { generateInteriorPDF } from '../lib/pdfExport';
 import { generateCoverPDF } from '../lib/coverPdfExport';
 import { useActor } from '../hooks/useActorExtended';
-import { useSubscription } from '../hooks/useSubscription';
 import { StorageClient } from '../blob-storage/StorageClient';
 import { loadConfig } from '../config';
 import { HttpAgent } from '@icp-sdk/core/agent';
@@ -26,16 +25,7 @@ export default function ExportPage() {
   const { data: project, isLoading: isLoadingProject } = useProject(projectId);
   const { data: validation, isLoading: isLoadingValidation } = useKDPValidation(projectId);
   const { actor } = useActor();
-  const { isActive: hasSubscription, isLoading: subLoading } = useSubscription();
   const [isExporting, setIsExporting] = useState(false);
-
-  // Redirect to subscribe if no active subscription
-  useEffect(() => {
-    if (!subLoading && !hasSubscription) {
-      toast.info('Subscribe to export your book');
-      navigate({ to: '/subscribe' });
-    }
-  }, [subLoading, hasSubscription, navigate]);
 
   const handleExportInterior = async () => {
     if (!project || !validation?.isValid) {
@@ -210,7 +200,7 @@ export default function ExportPage() {
                 warnings={validation.warnings}
               />
             </div>
-            <p className="text-sm text-muted-foreground">Generate print-ready PDFs for Amazon KDP</p>
+            <p className="text-sm text-muted-foreground">Generate and download print-ready PDFs for Amazon KDP — free, no payment required</p>
           </div>
         </div>
       </div>

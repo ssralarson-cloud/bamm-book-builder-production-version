@@ -14,8 +14,6 @@ import ExportPage from "./pages/ExportPage";
 import HomePage from "./pages/HomePage";
 import LandingPage from "./pages/LandingPage";
 import ProjectEditorPage from "./pages/ProjectEditorPage";
-import SubscribePage from "./pages/SubscribePage";
-import SubscriptionSuccessPage from "./pages/SubscriptionSuccessPage";
 import TestPage from "./pages/TestPage";
 
 const rootRoute = createRootRoute({
@@ -52,18 +50,6 @@ const exportRoute = createRoute({
   component: ExportPage,
 });
 
-const subscribeRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/subscribe",
-  component: SubscribePage,
-});
-
-const subscriptionSuccessRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/subscription-success",
-  component: SubscriptionSuccessPage,
-});
-
 const testRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/test",
@@ -76,8 +62,6 @@ const routeTree = rootRoute.addChildren([
   projectEditorRoute,
   coverBuilderRoute,
   exportRoute,
-  subscribeRoute,
-  subscriptionSuccessRoute,
   testRoute,
 ]);
 

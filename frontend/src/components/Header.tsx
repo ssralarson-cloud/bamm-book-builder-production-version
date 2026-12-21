@@ -1,5 +1,5 @@
 import { Link, useNavigate } from '@tanstack/react-router';
-import { Home, CreditCard, Loader2 } from 'lucide-react';
+import { Home, Gift, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useInternetIdentity } from '../hooks/useInternetIdentity';
 import { useActor } from '../hooks/useActorExtended';
@@ -61,9 +61,9 @@ export default function Header() {
             <Home className="mr-1.5 h-4 w-4" />
             Home
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => navigate({ to: '/subscribe' })} className="simple-nav-button">
-            <CreditCard className="mr-1.5 h-4 w-4" />
-            Pricing
+          <Button variant="ghost" size="sm" onClick={() => navigate({ to: '/home' })} className="simple-nav-button">
+            <Gift className="mr-1.5 h-4 w-4" />
+            Free Forever
           </Button>
           <Button
             variant={isAuthenticated ? 'outline' : 'default'}
