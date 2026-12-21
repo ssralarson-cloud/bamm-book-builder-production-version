@@ -15757,7 +15757,7 @@ function mergeLoginOptions(loginOptions, otherLoginOptions) {
   };
 }
 const ONE_HOUR_IN_NANOSECONDS = BigInt(36e11);
-const DEFAULT_IDENTITY_PROVIDER = "https://id.ai";
+const DEFAULT_IDENTITY_PROVIDER = "https://identity.internetcomputer.org/";
 const InternetIdentityReactContext = reactExports.createContext(void 0);
 async function createAuthClient(createOptions) {
   const config = await loadConfig();
@@ -33033,6 +33033,1196 @@ function RouterContextProvider({
 function RouterProvider({ router: router2, ...rest }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(RouterContextProvider, { router: router2, ...rest, children: /* @__PURE__ */ jsxRuntimeExports.jsx(Matches, {}) });
 }
+const _ImmutableObjectStorageCreateCertificateResult = Record({
+  "method": Text,
+  "blob_hash": Text
+});
+const _ImmutableObjectStorageRefillInformation = Record({
+  "proposed_top_up_amount": Opt(Nat)
+});
+const _ImmutableObjectStorageRefillResult = Record({
+  "success": Opt(Bool),
+  "topped_up_amount": Opt(Nat)
+});
+const UserRole$1 = Variant({
+  "admin": Null,
+  "user": Null,
+  "guest": Null
+});
+const UserProfile = Record({ "name": Text });
+const Image$2 = Record({
+  "id": Text,
+  "dpi": Float64,
+  "owner": Principal2,
+  "path": Text,
+  "projectId": Text,
+  "uploaded": Int,
+  "pageId": Opt(Text)
+});
+const Dimensions = Record({
+  "height": Float64,
+  "width": Float64
+});
+const BleedSpec = Record({
+  "top": Float64,
+  "left": Float64,
+  "bottom": Float64,
+  "right": Float64
+});
+const MarginSpec = Record({
+  "top": Float64,
+  "left": Float64,
+  "bottom": Float64,
+  "right": Float64
+});
+const KDPValidation = Record({
+  "errors": Vec(Text),
+  "trimSize": Dimensions,
+  "warnings": Vec(Text),
+  "bleed": BleedSpec,
+  "margin": MarginSpec,
+  "spineWidth": Float64,
+  "isValid": Bool
+});
+const Size = Record({
+  "height": Float64,
+  "width": Float64
+});
+const Position = Record({ "x": Float64, "y": Float64 });
+const Layout$1 = Record({ "size": Size, "position": Position });
+const CoverElement = Record({
+  "text": Text,
+  "layout": Layout$1,
+  "imageUrl": Opt(Text)
+});
+const SpineSpec = Record({
+  "text": Text,
+  "width": Float64
+});
+const CoverSpec = Record({
+  "front": CoverElement,
+  "back": CoverElement,
+  "spine": SpineSpec,
+  "bleed": BleedSpec,
+  "dimensions": Dimensions
+});
+const ProjectSettings = Record({
+  "font": Text,
+  "margin": Float64,
+  "fontSize": Float64,
+  "lineSpacing": Float64
+});
+const ImagePosition = Record({
+  "x": Float64,
+  "y": Float64,
+  "height": Float64,
+  "width": Float64
+});
+const TextPosition = Record({
+  "x": Float64,
+  "y": Float64,
+  "height": Float64,
+  "width": Float64
+});
+const PageLayout = Record({
+  "imagePosition": ImagePosition,
+  "textPosition": TextPosition
+});
+const Page = Record({
+  "text": Text,
+  "pageNumber": Nat,
+  "layout": PageLayout,
+  "imageUrl": Opt(Text)
+});
+const Project = Record({
+  "id": Text,
+  "kdpValidation": KDPValidation,
+  "title": Text,
+  "owner": Principal2,
+  "createdAt": Int,
+  "cover": CoverSpec,
+  "updatedAt": Int,
+  "story": Text,
+  "settings": ProjectSettings,
+  "pages": Vec(Page)
+});
+const SubscriptionRecord = Record({
+  "principal": Principal2,
+  "isActive": Bool,
+  "updatedAt": Int
+});
+const http_header = Record({
+  "value": Text,
+  "name": Text
+});
+const http_request_result = Record({
+  "status": Nat,
+  "body": Vec(Nat8),
+  "headers": Vec(http_header)
+});
+const TransformationInput = Record({
+  "context": Vec(Nat8),
+  "response": http_request_result
+});
+const TransformationOutput = Record({
+  "status": Nat,
+  "body": Vec(Nat8),
+  "headers": Vec(http_header)
+});
+Service({
+  "_devAdminGrant": Func([], [], []),
+  "_immutableObjectStorageBlobsAreLive": Func(
+    [Vec(Vec(Nat8))],
+    [Vec(Bool)],
+    ["query"]
+  ),
+  "_immutableObjectStorageBlobsToDelete": Func(
+    [],
+    [Vec(Vec(Nat8))],
+    ["query"]
+  ),
+  "_immutableObjectStorageConfirmBlobDeletion": Func(
+    [Vec(Vec(Nat8))],
+    [],
+    []
+  ),
+  "_immutableObjectStorageCreateCertificate": Func(
+    [Text],
+    [_ImmutableObjectStorageCreateCertificateResult],
+    []
+  ),
+  "_immutableObjectStorageRefillCashier": Func(
+    [Opt(_ImmutableObjectStorageRefillInformation)],
+    [_ImmutableObjectStorageRefillResult],
+    []
+  ),
+  "_immutableObjectStorageUpdateGatewayPrincipals": Func([], [], []),
+  "_initializeAccessControl": Func([], [], []),
+  "addImage": Func([Text, Text, Float64], [Text], []),
+  "assignCallerUserRole": Func([Principal2, UserRole$1], [], []),
+  "createProject": Func([Text], [Nat], []),
+  "deleteImage": Func([Text], [], []),
+  "deleteProject": Func([Text], [], []),
+  "dropFileReference": Func([Text], [], []),
+  "generateImagePrompt": Func(
+    [Text, Text, Text],
+    [Text],
+    []
+  ),
+  "getCallerUserProfile": Func([], [Opt(UserProfile)], ["query"]),
+  "getCallerUserRole": Func([], [UserRole$1], ["query"]),
+  "getDeploymentUrl": Func([], [Text], ["query"]),
+  "getFileOwner": Func([Text], [Opt(Principal2)], ["query"]),
+  "getImage": Func([Text], [Opt(Image$2)], ["query"]),
+  "getKDPComplianceStatus": Func(
+    [Text],
+    [Opt(Bool)],
+    ["query"]
+  ),
+  "getKDPValidationReport": Func(
+    [Text],
+    [Opt(KDPValidation)],
+    ["query"]
+  ),
+  "getProject": Func([Text], [Opt(Project)], ["query"]),
+  "getSubscription": Func(
+    [Principal2],
+    [Opt(SubscriptionRecord)],
+    ["query"]
+  ),
+  "getUserProfile": Func(
+    [Principal2],
+    [Opt(UserProfile)],
+    ["query"]
+  ),
+  "initializeAccessControl": Func([], [], []),
+  "isCallerAdmin": Func([], [Bool], ["query"]),
+  "isSubscribed": Func([], [Bool], ["query"]),
+  "listImages": Func([Text], [Vec(Image$2)], ["query"]),
+  "listProjects": Func([], [Vec(Project)], ["query"]),
+  "registerFileReference": Func([Text, Text], [], []),
+  "saveCallerUserProfile": Func([UserProfile], [], []),
+  "setSubscription": Func([Principal2, Bool], [], []),
+  "transform": Func(
+    [TransformationInput],
+    [TransformationOutput],
+    ["query"]
+  ),
+  "updateProject": Func([Project], [], []),
+  "validateKDP": Func([Text], [Opt(KDPValidation)], ["query"])
+});
+const idlFactory = ({ IDL: IDL2 }) => {
+  const _ImmutableObjectStorageCreateCertificateResult2 = IDL2.Record({
+    "method": IDL2.Text,
+    "blob_hash": IDL2.Text
+  });
+  const _ImmutableObjectStorageRefillInformation2 = IDL2.Record({
+    "proposed_top_up_amount": IDL2.Opt(IDL2.Nat)
+  });
+  const _ImmutableObjectStorageRefillResult2 = IDL2.Record({
+    "success": IDL2.Opt(IDL2.Bool),
+    "topped_up_amount": IDL2.Opt(IDL2.Nat)
+  });
+  const UserRole2 = IDL2.Variant({
+    "admin": IDL2.Null,
+    "user": IDL2.Null,
+    "guest": IDL2.Null
+  });
+  const UserProfile2 = IDL2.Record({ "name": IDL2.Text });
+  const Image2 = IDL2.Record({
+    "id": IDL2.Text,
+    "dpi": IDL2.Float64,
+    "owner": IDL2.Principal,
+    "path": IDL2.Text,
+    "projectId": IDL2.Text,
+    "uploaded": IDL2.Int,
+    "pageId": IDL2.Opt(IDL2.Text)
+  });
+  const Dimensions2 = IDL2.Record({
+    "height": IDL2.Float64,
+    "width": IDL2.Float64
+  });
+  const BleedSpec2 = IDL2.Record({
+    "top": IDL2.Float64,
+    "left": IDL2.Float64,
+    "bottom": IDL2.Float64,
+    "right": IDL2.Float64
+  });
+  const MarginSpec2 = IDL2.Record({
+    "top": IDL2.Float64,
+    "left": IDL2.Float64,
+    "bottom": IDL2.Float64,
+    "right": IDL2.Float64
+  });
+  const KDPValidation2 = IDL2.Record({
+    "errors": IDL2.Vec(IDL2.Text),
+    "trimSize": Dimensions2,
+    "warnings": IDL2.Vec(IDL2.Text),
+    "bleed": BleedSpec2,
+    "margin": MarginSpec2,
+    "spineWidth": IDL2.Float64,
+    "isValid": IDL2.Bool
+  });
+  const Size2 = IDL2.Record({ "height": IDL2.Float64, "width": IDL2.Float64 });
+  const Position2 = IDL2.Record({ "x": IDL2.Float64, "y": IDL2.Float64 });
+  const Layout2 = IDL2.Record({ "size": Size2, "position": Position2 });
+  const CoverElement2 = IDL2.Record({
+    "text": IDL2.Text,
+    "layout": Layout2,
+    "imageUrl": IDL2.Opt(IDL2.Text)
+  });
+  const SpineSpec2 = IDL2.Record({ "text": IDL2.Text, "width": IDL2.Float64 });
+  const CoverSpec2 = IDL2.Record({
+    "front": CoverElement2,
+    "back": CoverElement2,
+    "spine": SpineSpec2,
+    "bleed": BleedSpec2,
+    "dimensions": Dimensions2
+  });
+  const ProjectSettings2 = IDL2.Record({
+    "font": IDL2.Text,
+    "margin": IDL2.Float64,
+    "fontSize": IDL2.Float64,
+    "lineSpacing": IDL2.Float64
+  });
+  const ImagePosition2 = IDL2.Record({
+    "x": IDL2.Float64,
+    "y": IDL2.Float64,
+    "height": IDL2.Float64,
+    "width": IDL2.Float64
+  });
+  const TextPosition2 = IDL2.Record({
+    "x": IDL2.Float64,
+    "y": IDL2.Float64,
+    "height": IDL2.Float64,
+    "width": IDL2.Float64
+  });
+  const PageLayout2 = IDL2.Record({
+    "imagePosition": ImagePosition2,
+    "textPosition": TextPosition2
+  });
+  const Page2 = IDL2.Record({
+    "text": IDL2.Text,
+    "pageNumber": IDL2.Nat,
+    "layout": PageLayout2,
+    "imageUrl": IDL2.Opt(IDL2.Text)
+  });
+  const Project2 = IDL2.Record({
+    "id": IDL2.Text,
+    "kdpValidation": KDPValidation2,
+    "title": IDL2.Text,
+    "owner": IDL2.Principal,
+    "createdAt": IDL2.Int,
+    "cover": CoverSpec2,
+    "updatedAt": IDL2.Int,
+    "story": IDL2.Text,
+    "settings": ProjectSettings2,
+    "pages": IDL2.Vec(Page2)
+  });
+  const SubscriptionRecord2 = IDL2.Record({
+    "principal": IDL2.Principal,
+    "isActive": IDL2.Bool,
+    "updatedAt": IDL2.Int
+  });
+  const http_header2 = IDL2.Record({ "value": IDL2.Text, "name": IDL2.Text });
+  const http_request_result2 = IDL2.Record({
+    "status": IDL2.Nat,
+    "body": IDL2.Vec(IDL2.Nat8),
+    "headers": IDL2.Vec(http_header2)
+  });
+  const TransformationInput2 = IDL2.Record({
+    "context": IDL2.Vec(IDL2.Nat8),
+    "response": http_request_result2
+  });
+  const TransformationOutput2 = IDL2.Record({
+    "status": IDL2.Nat,
+    "body": IDL2.Vec(IDL2.Nat8),
+    "headers": IDL2.Vec(http_header2)
+  });
+  return IDL2.Service({
+    "_devAdminGrant": IDL2.Func([], [], []),
+    "_immutableObjectStorageBlobsAreLive": IDL2.Func(
+      [IDL2.Vec(IDL2.Vec(IDL2.Nat8))],
+      [IDL2.Vec(IDL2.Bool)],
+      ["query"]
+    ),
+    "_immutableObjectStorageBlobsToDelete": IDL2.Func(
+      [],
+      [IDL2.Vec(IDL2.Vec(IDL2.Nat8))],
+      ["query"]
+    ),
+    "_immutableObjectStorageConfirmBlobDeletion": IDL2.Func(
+      [IDL2.Vec(IDL2.Vec(IDL2.Nat8))],
+      [],
+      []
+    ),
+    "_immutableObjectStorageCreateCertificate": IDL2.Func(
+      [IDL2.Text],
+      [_ImmutableObjectStorageCreateCertificateResult2],
+      []
+    ),
+    "_immutableObjectStorageRefillCashier": IDL2.Func(
+      [IDL2.Opt(_ImmutableObjectStorageRefillInformation2)],
+      [_ImmutableObjectStorageRefillResult2],
+      []
+    ),
+    "_immutableObjectStorageUpdateGatewayPrincipals": IDL2.Func([], [], []),
+    "_initializeAccessControl": IDL2.Func([], [], []),
+    "addImage": IDL2.Func([IDL2.Text, IDL2.Text, IDL2.Float64], [IDL2.Text], []),
+    "assignCallerUserRole": IDL2.Func([IDL2.Principal, UserRole2], [], []),
+    "createProject": IDL2.Func([IDL2.Text], [IDL2.Nat], []),
+    "deleteImage": IDL2.Func([IDL2.Text], [], []),
+    "deleteProject": IDL2.Func([IDL2.Text], [], []),
+    "dropFileReference": IDL2.Func([IDL2.Text], [], []),
+    "generateImagePrompt": IDL2.Func(
+      [IDL2.Text, IDL2.Text, IDL2.Text],
+      [IDL2.Text],
+      []
+    ),
+    "getCallerUserProfile": IDL2.Func([], [IDL2.Opt(UserProfile2)], ["query"]),
+    "getCallerUserRole": IDL2.Func([], [UserRole2], ["query"]),
+    "getDeploymentUrl": IDL2.Func([], [IDL2.Text], ["query"]),
+    "getFileOwner": IDL2.Func([IDL2.Text], [IDL2.Opt(IDL2.Principal)], ["query"]),
+    "getImage": IDL2.Func([IDL2.Text], [IDL2.Opt(Image2)], ["query"]),
+    "getKDPComplianceStatus": IDL2.Func(
+      [IDL2.Text],
+      [IDL2.Opt(IDL2.Bool)],
+      ["query"]
+    ),
+    "getKDPValidationReport": IDL2.Func(
+      [IDL2.Text],
+      [IDL2.Opt(KDPValidation2)],
+      ["query"]
+    ),
+    "getProject": IDL2.Func([IDL2.Text], [IDL2.Opt(Project2)], ["query"]),
+    "getSubscription": IDL2.Func(
+      [IDL2.Principal],
+      [IDL2.Opt(SubscriptionRecord2)],
+      ["query"]
+    ),
+    "getUserProfile": IDL2.Func(
+      [IDL2.Principal],
+      [IDL2.Opt(UserProfile2)],
+      ["query"]
+    ),
+    "initializeAccessControl": IDL2.Func([], [], []),
+    "isCallerAdmin": IDL2.Func([], [IDL2.Bool], ["query"]),
+    "isSubscribed": IDL2.Func([], [IDL2.Bool], ["query"]),
+    "listImages": IDL2.Func([IDL2.Text], [IDL2.Vec(Image2)], ["query"]),
+    "listProjects": IDL2.Func([], [IDL2.Vec(Project2)], ["query"]),
+    "registerFileReference": IDL2.Func([IDL2.Text, IDL2.Text], [], []),
+    "saveCallerUserProfile": IDL2.Func([UserProfile2], [], []),
+    "setSubscription": IDL2.Func([IDL2.Principal, IDL2.Bool], [], []),
+    "transform": IDL2.Func(
+      [TransformationInput2],
+      [TransformationOutput2],
+      ["query"]
+    ),
+    "updateProject": IDL2.Func([Project2], [], []),
+    "validateKDP": IDL2.Func([IDL2.Text], [IDL2.Opt(KDPValidation2)], ["query"])
+  });
+};
+function candid_some(value) {
+  return [
+    value
+  ];
+}
+function candid_none() {
+  return [];
+}
+function record_opt_to_undefined(arg) {
+  return arg == null ? void 0 : arg;
+}
+var UserRole = /* @__PURE__ */ ((UserRole2) => {
+  UserRole2["admin"] = "admin";
+  UserRole2["user"] = "user";
+  UserRole2["guest"] = "guest";
+  return UserRole2;
+})(UserRole || {});
+class Backend {
+  constructor(actor, _uploadFile, _downloadFile, processError2) {
+    this.actor = actor;
+    this._uploadFile = _uploadFile;
+    this._downloadFile = _downloadFile;
+    this.processError = processError2;
+  }
+  async _devAdminGrant() {
+    if (this.processError) {
+      try {
+        const result = await this.actor._devAdminGrant();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._devAdminGrant();
+      return result;
+    }
+  }
+  async _immutableObjectStorageBlobsAreLive(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor._immutableObjectStorageBlobsAreLive(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._immutableObjectStorageBlobsAreLive(arg0);
+      return result;
+    }
+  }
+  async _immutableObjectStorageBlobsToDelete() {
+    if (this.processError) {
+      try {
+        const result = await this.actor._immutableObjectStorageBlobsToDelete();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._immutableObjectStorageBlobsToDelete();
+      return result;
+    }
+  }
+  async _immutableObjectStorageConfirmBlobDeletion(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor._immutableObjectStorageConfirmBlobDeletion(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._immutableObjectStorageConfirmBlobDeletion(arg0);
+      return result;
+    }
+  }
+  async _immutableObjectStorageCreateCertificate(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor._immutableObjectStorageCreateCertificate(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._immutableObjectStorageCreateCertificate(arg0);
+      return result;
+    }
+  }
+  async _immutableObjectStorageRefillCashier(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor._immutableObjectStorageRefillCashier(to_candid_opt_n1(this._uploadFile, this._downloadFile, arg0));
+        return from_candid__ImmutableObjectStorageRefillResult_n4(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._immutableObjectStorageRefillCashier(to_candid_opt_n1(this._uploadFile, this._downloadFile, arg0));
+      return from_candid__ImmutableObjectStorageRefillResult_n4(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async _immutableObjectStorageUpdateGatewayPrincipals() {
+    if (this.processError) {
+      try {
+        const result = await this.actor._immutableObjectStorageUpdateGatewayPrincipals();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._immutableObjectStorageUpdateGatewayPrincipals();
+      return result;
+    }
+  }
+  async _initializeAccessControl() {
+    if (this.processError) {
+      try {
+        const result = await this.actor._initializeAccessControl();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor._initializeAccessControl();
+      return result;
+    }
+  }
+  async addImage(arg0, arg1, arg2) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.addImage(arg0, arg1, arg2);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.addImage(arg0, arg1, arg2);
+      return result;
+    }
+  }
+  async assignCallerUserRole(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n8(this._uploadFile, this._downloadFile, arg1));
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n8(this._uploadFile, this._downloadFile, arg1));
+      return result;
+    }
+  }
+  async createProject(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.createProject(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.createProject(arg0);
+      return result;
+    }
+  }
+  async deleteImage(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.deleteImage(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.deleteImage(arg0);
+      return result;
+    }
+  }
+  async deleteProject(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.deleteProject(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.deleteProject(arg0);
+      return result;
+    }
+  }
+  async dropFileReference(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.dropFileReference(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.dropFileReference(arg0);
+      return result;
+    }
+  }
+  async generateImagePrompt(arg0, arg1, arg2) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.generateImagePrompt(arg0, arg1, arg2);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.generateImagePrompt(arg0, arg1, arg2);
+      return result;
+    }
+  }
+  async getCallerUserProfile() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getCallerUserProfile();
+        return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getCallerUserProfile();
+      return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getCallerUserRole() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getCallerUserRole();
+        return from_candid_UserRole_n11(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getCallerUserRole();
+      return from_candid_UserRole_n11(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getDeploymentUrl() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getDeploymentUrl();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getDeploymentUrl();
+      return result;
+    }
+  }
+  async getFileOwner(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getFileOwner(arg0);
+        return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getFileOwner(arg0);
+      return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getImage(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getImage(arg0);
+        return from_candid_opt_n14(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getImage(arg0);
+      return from_candid_opt_n14(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getKDPComplianceStatus(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getKDPComplianceStatus(arg0);
+        return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getKDPComplianceStatus(arg0);
+      return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getKDPValidationReport(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getKDPValidationReport(arg0);
+        return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getKDPValidationReport(arg0);
+      return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getProject(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getProject(arg0);
+        return from_candid_opt_n19(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getProject(arg0);
+      return from_candid_opt_n19(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getSubscription(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getSubscription(arg0);
+        return from_candid_opt_n29(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getSubscription(arg0);
+      return from_candid_opt_n29(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async getUserProfile(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.getUserProfile(arg0);
+        return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.getUserProfile(arg0);
+      return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async initializeAccessControl() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.initializeAccessControl();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.initializeAccessControl();
+      return result;
+    }
+  }
+  async isCallerAdmin() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.isCallerAdmin();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.isCallerAdmin();
+      return result;
+    }
+  }
+  async isSubscribed() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.isSubscribed();
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.isSubscribed();
+      return result;
+    }
+  }
+  async listImages(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.listImages(arg0);
+        return from_candid_vec_n30(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.listImages(arg0);
+      return from_candid_vec_n30(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async listProjects() {
+    if (this.processError) {
+      try {
+        const result = await this.actor.listProjects();
+        return from_candid_vec_n31(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.listProjects();
+      return from_candid_vec_n31(this._uploadFile, this._downloadFile, result);
+    }
+  }
+  async registerFileReference(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.registerFileReference(arg0, arg1);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.registerFileReference(arg0, arg1);
+      return result;
+    }
+  }
+  async saveCallerUserProfile(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.saveCallerUserProfile(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.saveCallerUserProfile(arg0);
+      return result;
+    }
+  }
+  async setSubscription(arg0, arg1) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.setSubscription(arg0, arg1);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.setSubscription(arg0, arg1);
+      return result;
+    }
+  }
+  async transform(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.transform(arg0);
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.transform(arg0);
+      return result;
+    }
+  }
+  async updateProject(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.updateProject(to_candid_Project_n32(this._uploadFile, this._downloadFile, arg0));
+        return result;
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.updateProject(to_candid_Project_n32(this._uploadFile, this._downloadFile, arg0));
+      return result;
+    }
+  }
+  async validateKDP(arg0) {
+    if (this.processError) {
+      try {
+        const result = await this.actor.validateKDP(arg0);
+        return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
+      } catch (e) {
+        this.processError(e);
+        throw new Error("unreachable");
+      }
+    } else {
+      const result = await this.actor.validateKDP(arg0);
+      return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
+    }
+  }
+}
+function from_candid_CoverElement_n24(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n25(_uploadFile, _downloadFile, value);
+}
+function from_candid_CoverSpec_n22(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n23(_uploadFile, _downloadFile, value);
+}
+function from_candid_Image_n15(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n16(_uploadFile, _downloadFile, value);
+}
+function from_candid_Page_n27(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n28(_uploadFile, _downloadFile, value);
+}
+function from_candid_Project_n20(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n21(_uploadFile, _downloadFile, value);
+}
+function from_candid_UserRole_n11(_uploadFile, _downloadFile, value) {
+  return from_candid_variant_n12(_uploadFile, _downloadFile, value);
+}
+function from_candid__ImmutableObjectStorageRefillResult_n4(_uploadFile, _downloadFile, value) {
+  return from_candid_record_n5(_uploadFile, _downloadFile, value);
+}
+function from_candid_opt_n10(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n13(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n14(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : from_candid_Image_n15(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n17(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n18(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n19(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : from_candid_Project_n20(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n29(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n6(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_opt_n7(_uploadFile, _downloadFile, value) {
+  return value.length === 0 ? null : value[0];
+}
+function from_candid_record_n16(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    dpi: value.dpi,
+    owner: value.owner,
+    path: value.path,
+    projectId: value.projectId,
+    uploaded: value.uploaded,
+    pageId: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.pageId))
+  };
+}
+function from_candid_record_n21(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    kdpValidation: value.kdpValidation,
+    title: value.title,
+    owner: value.owner,
+    createdAt: value.createdAt,
+    cover: from_candid_CoverSpec_n22(_uploadFile, _downloadFile, value.cover),
+    updatedAt: value.updatedAt,
+    story: value.story,
+    settings: value.settings,
+    pages: from_candid_vec_n26(_uploadFile, _downloadFile, value.pages)
+  };
+}
+function from_candid_record_n23(_uploadFile, _downloadFile, value) {
+  return {
+    front: from_candid_CoverElement_n24(_uploadFile, _downloadFile, value.front),
+    back: from_candid_CoverElement_n24(_uploadFile, _downloadFile, value.back),
+    spine: value.spine,
+    bleed: value.bleed,
+    dimensions: value.dimensions
+  };
+}
+function from_candid_record_n25(_uploadFile, _downloadFile, value) {
+  return {
+    text: value.text,
+    layout: value.layout,
+    imageUrl: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.imageUrl))
+  };
+}
+function from_candid_record_n28(_uploadFile, _downloadFile, value) {
+  return {
+    text: value.text,
+    pageNumber: value.pageNumber,
+    layout: value.layout,
+    imageUrl: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.imageUrl))
+  };
+}
+function from_candid_record_n5(_uploadFile, _downloadFile, value) {
+  return {
+    success: record_opt_to_undefined(from_candid_opt_n6(_uploadFile, _downloadFile, value.success)),
+    topped_up_amount: record_opt_to_undefined(from_candid_opt_n7(_uploadFile, _downloadFile, value.topped_up_amount))
+  };
+}
+function from_candid_variant_n12(_uploadFile, _downloadFile, value) {
+  return "admin" in value ? "admin" : "user" in value ? "user" : "guest" in value ? "guest" : value;
+}
+function from_candid_vec_n26(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Page_n27(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n30(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Image_n15(_uploadFile, _downloadFile, x3));
+}
+function from_candid_vec_n31(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => from_candid_Project_n20(_uploadFile, _downloadFile, x3));
+}
+function to_candid_CoverElement_n36(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n37(_uploadFile, _downloadFile, value);
+}
+function to_candid_CoverSpec_n34(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n35(_uploadFile, _downloadFile, value);
+}
+function to_candid_Page_n39(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n40(_uploadFile, _downloadFile, value);
+}
+function to_candid_Project_n32(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n33(_uploadFile, _downloadFile, value);
+}
+function to_candid_UserRole_n8(_uploadFile, _downloadFile, value) {
+  return to_candid_variant_n9(_uploadFile, _downloadFile, value);
+}
+function to_candid__ImmutableObjectStorageRefillInformation_n2(_uploadFile, _downloadFile, value) {
+  return to_candid_record_n3(_uploadFile, _downloadFile, value);
+}
+function to_candid_opt_n1(_uploadFile, _downloadFile, value) {
+  return value === null ? candid_none() : candid_some(to_candid__ImmutableObjectStorageRefillInformation_n2(_uploadFile, _downloadFile, value));
+}
+function to_candid_record_n3(_uploadFile, _downloadFile, value) {
+  return {
+    proposed_top_up_amount: value.proposed_top_up_amount ? candid_some(value.proposed_top_up_amount) : candid_none()
+  };
+}
+function to_candid_record_n33(_uploadFile, _downloadFile, value) {
+  return {
+    id: value.id,
+    kdpValidation: value.kdpValidation,
+    title: value.title,
+    owner: value.owner,
+    createdAt: value.createdAt,
+    cover: to_candid_CoverSpec_n34(_uploadFile, _downloadFile, value.cover),
+    updatedAt: value.updatedAt,
+    story: value.story,
+    settings: value.settings,
+    pages: to_candid_vec_n38(_uploadFile, _downloadFile, value.pages)
+  };
+}
+function to_candid_record_n35(_uploadFile, _downloadFile, value) {
+  return {
+    front: to_candid_CoverElement_n36(_uploadFile, _downloadFile, value.front),
+    back: to_candid_CoverElement_n36(_uploadFile, _downloadFile, value.back),
+    spine: value.spine,
+    bleed: value.bleed,
+    dimensions: value.dimensions
+  };
+}
+function to_candid_record_n37(_uploadFile, _downloadFile, value) {
+  return {
+    text: value.text,
+    layout: value.layout,
+    imageUrl: value.imageUrl ? candid_some(value.imageUrl) : candid_none()
+  };
+}
+function to_candid_record_n40(_uploadFile, _downloadFile, value) {
+  return {
+    text: value.text,
+    pageNumber: value.pageNumber,
+    layout: value.layout,
+    imageUrl: value.imageUrl ? candid_some(value.imageUrl) : candid_none()
+  };
+}
+function to_candid_variant_n9(_uploadFile, _downloadFile, value) {
+  return value == "admin" ? {
+    admin: null
+  } : value == "user" ? {
+    user: null
+  } : value == "guest" ? {
+    guest: null
+  } : value;
+}
+function to_candid_vec_n38(_uploadFile, _downloadFile, value) {
+  return value.map((x3) => to_candid_Page_n39(_uploadFile, _downloadFile, x3));
+}
+function createActor(canisterId, _uploadFile, _downloadFile, options = {}) {
+  const agent = options.agent || HttpAgent.createSync({
+    ...options.agentOptions
+  });
+  if (options.agent && options.agentOptions) {
+    console.warn("Detected both agent and agentOptions passed to createActor. Ignoring agentOptions and proceeding with the provided agent.");
+  }
+  const actor = Actor.createActor(idlFactory, {
+    agent,
+    canisterId,
+    ...options.actorOptions
+  });
+  return new Backend(actor, _uploadFile, _downloadFile, options.processError);
+}
+function useActor$1() {
+  return useActor$2(createActor);
+}
+function useActor() {
+  const baseActor = useActor$1();
+  const { identity, isInitializing } = useInternetIdentity();
+  const isAuthenticated = !!identity && !identity.getPrincipal().isAnonymous();
+  const isIdentityReady = !isInitializing;
+  const lastPrincipalRef = reactExports.useRef(null);
+  const stickyInitializedRef = reactExports.useRef(false);
+  const currentPrincipal = identity ? identity.getPrincipal().toString() : null;
+  if (currentPrincipal !== lastPrincipalRef.current) {
+    lastPrincipalRef.current = currentPrincipal;
+    stickyInitializedRef.current = false;
+  }
+  const trulyInitialized = isIdentityReady && !!baseActor.actor && !baseActor.isFetching;
+  if (trulyInitialized) {
+    stickyInitializedRef.current = true;
+  }
+  const isInitialized = stickyInitializedRef.current && !!baseActor.actor && isIdentityReady;
+  return {
+    actor: baseActor.actor,
+    isFetching: baseActor.isFetching,
+    isInitialized,
+    isAuthenticated
+  };
+}
 function Footer() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("footer", { className: "simple-footer", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container flex flex-col items-center justify-center gap-3 py-8 text-center", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-2 text-sm simple-footer-text", children: /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "© 2025" }) }),
@@ -35979,10 +37169,11 @@ const Copy = createLucideIcon("copy", __iconNode$u);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$t = [
-  ["rect", { width: "20", height: "14", x: "2", y: "5", rx: "2", key: "ynyp8z" }],
-  ["line", { x1: "2", x2: "22", y1: "10", y2: "10", key: "1b3vmo" }]
+  ["path", { d: "M12 15V3", key: "m9g1x1" }],
+  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
+  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
 ];
-const CreditCard = createLucideIcon("credit-card", __iconNode$t);
+const Download = createLucideIcon("download", __iconNode$t);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -35990,11 +37181,11 @@ const CreditCard = createLucideIcon("credit-card", __iconNode$t);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$s = [
-  ["path", { d: "M12 15V3", key: "m9g1x1" }],
-  ["path", { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4", key: "ih7n3h" }],
-  ["path", { d: "m7 10 5 5 5-5", key: "brsn70" }]
+  ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+  ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+  ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
 ];
-const Download = createLucideIcon("download", __iconNode$s);
+const ExternalLink = createLucideIcon("external-link", __iconNode$s);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -36002,11 +37193,11 @@ const Download = createLucideIcon("download", __iconNode$s);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$r = [
-  ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
-  ["path", { d: "M10 14 21 3", key: "gplh6r" }],
-  ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
+  ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
+  ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
+  ["path", { d: "m9 15 2 2 4-4", key: "1grp1n" }]
 ];
-const ExternalLink = createLucideIcon("external-link", __iconNode$r);
+const FileCheck = createLucideIcon("file-check", __iconNode$r);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -36016,9 +37207,10 @@ const ExternalLink = createLucideIcon("external-link", __iconNode$r);
 const __iconNode$q = [
   ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
   ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
-  ["path", { d: "m9 15 2 2 4-4", key: "1grp1n" }]
+  ["path", { d: "M12 18v-6", key: "17g6i2" }],
+  ["path", { d: "m9 15 3 3 3-3", key: "1npd3o" }]
 ];
-const FileCheck = createLucideIcon("file-check", __iconNode$q);
+const FileDown = createLucideIcon("file-down", __iconNode$q);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -36026,19 +37218,6 @@ const FileCheck = createLucideIcon("file-check", __iconNode$q);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$p = [
-  ["path", { d: "M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z", key: "1rqfz7" }],
-  ["path", { d: "M14 2v4a2 2 0 0 0 2 2h4", key: "tnqrlb" }],
-  ["path", { d: "M12 18v-6", key: "17g6i2" }],
-  ["path", { d: "m9 15 3 3 3-3", key: "1npd3o" }]
-];
-const FileDown = createLucideIcon("file-down", __iconNode$p);
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$o = [
   [
     "path",
     {
@@ -36049,7 +37228,26 @@ const __iconNode$o = [
   ["path", { d: "M6.453 15h11.094", key: "3shlmq" }],
   ["path", { d: "M8.5 2h7", key: "csnxdl" }]
 ];
-const FlaskConical = createLucideIcon("flask-conical", __iconNode$o);
+const FlaskConical = createLucideIcon("flask-conical", __iconNode$p);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$o = [
+  ["rect", { x: "3", y: "8", width: "18", height: "4", rx: "1", key: "bkv52" }],
+  ["path", { d: "M12 8v13", key: "1c76mn" }],
+  ["path", { d: "M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7", key: "6wjy6b" }],
+  [
+    "path",
+    {
+      d: "M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5",
+      key: "1ihvrl"
+    }
+  ]
+];
+const Gift = createLucideIcon("gift", __iconNode$o);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -36106,7 +37304,7 @@ const __iconNode$k = [
   ["circle", { cx: "9", cy: "9", r: "2", key: "af1f0g" }],
   ["path", { d: "m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21", key: "1xmnt7" }]
 ];
-const Image$2 = createLucideIcon("image", __iconNode$k);
+const Image$1 = createLucideIcon("image", __iconNode$k);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -36407,1132 +37605,6 @@ const __iconNode = [
   ]
 ];
 const Zap = createLucideIcon("zap", __iconNode);
-const _ImmutableObjectStorageCreateCertificateResult = Record({
-  "method": Text,
-  "blob_hash": Text
-});
-const _ImmutableObjectStorageRefillInformation = Record({
-  "proposed_top_up_amount": Opt(Nat)
-});
-const _ImmutableObjectStorageRefillResult = Record({
-  "success": Opt(Bool),
-  "topped_up_amount": Opt(Nat)
-});
-const UserRole$1 = Variant({
-  "admin": Null,
-  "user": Null,
-  "guest": Null
-});
-const UserProfile = Record({ "name": Text });
-const Image$1 = Record({
-  "id": Text,
-  "dpi": Float64,
-  "owner": Principal2,
-  "path": Text,
-  "projectId": Text,
-  "uploaded": Int,
-  "pageId": Opt(Text)
-});
-const Dimensions = Record({
-  "height": Float64,
-  "width": Float64
-});
-const BleedSpec = Record({
-  "top": Float64,
-  "left": Float64,
-  "bottom": Float64,
-  "right": Float64
-});
-const MarginSpec = Record({
-  "top": Float64,
-  "left": Float64,
-  "bottom": Float64,
-  "right": Float64
-});
-const KDPValidation = Record({
-  "errors": Vec(Text),
-  "trimSize": Dimensions,
-  "warnings": Vec(Text),
-  "bleed": BleedSpec,
-  "margin": MarginSpec,
-  "spineWidth": Float64,
-  "isValid": Bool
-});
-const Size = Record({
-  "height": Float64,
-  "width": Float64
-});
-const Position = Record({ "x": Float64, "y": Float64 });
-const Layout$1 = Record({ "size": Size, "position": Position });
-const CoverElement = Record({
-  "text": Text,
-  "layout": Layout$1,
-  "imageUrl": Opt(Text)
-});
-const SpineSpec = Record({
-  "text": Text,
-  "width": Float64
-});
-const CoverSpec = Record({
-  "front": CoverElement,
-  "back": CoverElement,
-  "spine": SpineSpec,
-  "bleed": BleedSpec,
-  "dimensions": Dimensions
-});
-const ProjectSettings = Record({
-  "font": Text,
-  "margin": Float64,
-  "fontSize": Float64,
-  "lineSpacing": Float64
-});
-const ImagePosition = Record({
-  "x": Float64,
-  "y": Float64,
-  "height": Float64,
-  "width": Float64
-});
-const TextPosition = Record({
-  "x": Float64,
-  "y": Float64,
-  "height": Float64,
-  "width": Float64
-});
-const PageLayout = Record({
-  "imagePosition": ImagePosition,
-  "textPosition": TextPosition
-});
-const Page = Record({
-  "text": Text,
-  "pageNumber": Nat,
-  "layout": PageLayout,
-  "imageUrl": Opt(Text)
-});
-const Project = Record({
-  "id": Text,
-  "kdpValidation": KDPValidation,
-  "title": Text,
-  "owner": Principal2,
-  "createdAt": Int,
-  "cover": CoverSpec,
-  "updatedAt": Int,
-  "story": Text,
-  "settings": ProjectSettings,
-  "pages": Vec(Page)
-});
-const http_header = Record({
-  "value": Text,
-  "name": Text
-});
-const http_request_result = Record({
-  "status": Nat,
-  "body": Vec(Nat8),
-  "headers": Vec(http_header)
-});
-const TransformationInput = Record({
-  "context": Vec(Nat8),
-  "response": http_request_result
-});
-const TransformationOutput = Record({
-  "status": Nat,
-  "body": Vec(Nat8),
-  "headers": Vec(http_header)
-});
-Service({
-  "_devAdminGrant": Func([], [], []),
-  "_immutableObjectStorageBlobsAreLive": Func(
-    [Vec(Vec(Nat8))],
-    [Vec(Bool)],
-    ["query"]
-  ),
-  "_immutableObjectStorageBlobsToDelete": Func(
-    [],
-    [Vec(Vec(Nat8))],
-    ["query"]
-  ),
-  "_immutableObjectStorageConfirmBlobDeletion": Func(
-    [Vec(Vec(Nat8))],
-    [],
-    []
-  ),
-  "_immutableObjectStorageCreateCertificate": Func(
-    [Text],
-    [_ImmutableObjectStorageCreateCertificateResult],
-    []
-  ),
-  "_immutableObjectStorageRefillCashier": Func(
-    [Opt(_ImmutableObjectStorageRefillInformation)],
-    [_ImmutableObjectStorageRefillResult],
-    []
-  ),
-  "_immutableObjectStorageUpdateGatewayPrincipals": Func([], [], []),
-  "_initializeAccessControl": Func([], [], []),
-  "addImage": Func([Text, Text, Float64], [Text], []),
-  "assignCallerUserRole": Func([Principal2, UserRole$1], [], []),
-  "createProject": Func([Text], [Nat], []),
-  "deleteImage": Func([Text], [], []),
-  "deleteProject": Func([Text], [], []),
-  "dropFileReference": Func([Text], [], []),
-  "generateImagePrompt": Func(
-    [Text, Text, Text],
-    [Text],
-    []
-  ),
-  "getCallerUserProfile": Func([], [Opt(UserProfile)], ["query"]),
-  "getCallerUserRole": Func([], [UserRole$1], ["query"]),
-  "getDeploymentUrl": Func([], [Text], ["query"]),
-  "getFileOwner": Func([Text], [Opt(Principal2)], ["query"]),
-  "getImage": Func([Text], [Opt(Image$1)], ["query"]),
-  "getKDPComplianceStatus": Func(
-    [Text],
-    [Opt(Bool)],
-    ["query"]
-  ),
-  "getKDPValidationReport": Func(
-    [Text],
-    [Opt(KDPValidation)],
-    ["query"]
-  ),
-  "getProject": Func([Text], [Opt(Project)], ["query"]),
-  "getUserProfile": Func(
-    [Principal2],
-    [Opt(UserProfile)],
-    ["query"]
-  ),
-  "isCallerAdmin": Func([], [Bool], ["query"]),
-  "isSubscribed": Func([], [Bool], ["query"]),
-  "listImages": Func([Text], [Vec(Image$1)], ["query"]),
-  "listProjects": Func([], [Vec(Project)], ["query"]),
-  "registerFileReference": Func([Text, Text], [], []),
-  "saveCallerUserProfile": Func([UserProfile], [], []),
-  "setSubscription": Func([Principal2, Bool], [], []),
-  "transform": Func(
-    [TransformationInput],
-    [TransformationOutput],
-    ["query"]
-  ),
-  "updateProject": Func([Project], [], []),
-  "validateKDP": Func([Text], [Opt(KDPValidation)], ["query"])
-});
-const idlFactory = ({ IDL: IDL2 }) => {
-  const _ImmutableObjectStorageCreateCertificateResult2 = IDL2.Record({
-    "method": IDL2.Text,
-    "blob_hash": IDL2.Text
-  });
-  const _ImmutableObjectStorageRefillInformation2 = IDL2.Record({
-    "proposed_top_up_amount": IDL2.Opt(IDL2.Nat)
-  });
-  const _ImmutableObjectStorageRefillResult2 = IDL2.Record({
-    "success": IDL2.Opt(IDL2.Bool),
-    "topped_up_amount": IDL2.Opt(IDL2.Nat)
-  });
-  const UserRole2 = IDL2.Variant({
-    "admin": IDL2.Null,
-    "user": IDL2.Null,
-    "guest": IDL2.Null
-  });
-  const UserProfile2 = IDL2.Record({ "name": IDL2.Text });
-  const Image2 = IDL2.Record({
-    "id": IDL2.Text,
-    "dpi": IDL2.Float64,
-    "owner": IDL2.Principal,
-    "path": IDL2.Text,
-    "projectId": IDL2.Text,
-    "uploaded": IDL2.Int,
-    "pageId": IDL2.Opt(IDL2.Text)
-  });
-  const Dimensions2 = IDL2.Record({
-    "height": IDL2.Float64,
-    "width": IDL2.Float64
-  });
-  const BleedSpec2 = IDL2.Record({
-    "top": IDL2.Float64,
-    "left": IDL2.Float64,
-    "bottom": IDL2.Float64,
-    "right": IDL2.Float64
-  });
-  const MarginSpec2 = IDL2.Record({
-    "top": IDL2.Float64,
-    "left": IDL2.Float64,
-    "bottom": IDL2.Float64,
-    "right": IDL2.Float64
-  });
-  const KDPValidation2 = IDL2.Record({
-    "errors": IDL2.Vec(IDL2.Text),
-    "trimSize": Dimensions2,
-    "warnings": IDL2.Vec(IDL2.Text),
-    "bleed": BleedSpec2,
-    "margin": MarginSpec2,
-    "spineWidth": IDL2.Float64,
-    "isValid": IDL2.Bool
-  });
-  const Size2 = IDL2.Record({ "height": IDL2.Float64, "width": IDL2.Float64 });
-  const Position2 = IDL2.Record({ "x": IDL2.Float64, "y": IDL2.Float64 });
-  const Layout2 = IDL2.Record({ "size": Size2, "position": Position2 });
-  const CoverElement2 = IDL2.Record({
-    "text": IDL2.Text,
-    "layout": Layout2,
-    "imageUrl": IDL2.Opt(IDL2.Text)
-  });
-  const SpineSpec2 = IDL2.Record({ "text": IDL2.Text, "width": IDL2.Float64 });
-  const CoverSpec2 = IDL2.Record({
-    "front": CoverElement2,
-    "back": CoverElement2,
-    "spine": SpineSpec2,
-    "bleed": BleedSpec2,
-    "dimensions": Dimensions2
-  });
-  const ProjectSettings2 = IDL2.Record({
-    "font": IDL2.Text,
-    "margin": IDL2.Float64,
-    "fontSize": IDL2.Float64,
-    "lineSpacing": IDL2.Float64
-  });
-  const ImagePosition2 = IDL2.Record({
-    "x": IDL2.Float64,
-    "y": IDL2.Float64,
-    "height": IDL2.Float64,
-    "width": IDL2.Float64
-  });
-  const TextPosition2 = IDL2.Record({
-    "x": IDL2.Float64,
-    "y": IDL2.Float64,
-    "height": IDL2.Float64,
-    "width": IDL2.Float64
-  });
-  const PageLayout2 = IDL2.Record({
-    "imagePosition": ImagePosition2,
-    "textPosition": TextPosition2
-  });
-  const Page2 = IDL2.Record({
-    "text": IDL2.Text,
-    "pageNumber": IDL2.Nat,
-    "layout": PageLayout2,
-    "imageUrl": IDL2.Opt(IDL2.Text)
-  });
-  const Project2 = IDL2.Record({
-    "id": IDL2.Text,
-    "kdpValidation": KDPValidation2,
-    "title": IDL2.Text,
-    "owner": IDL2.Principal,
-    "createdAt": IDL2.Int,
-    "cover": CoverSpec2,
-    "updatedAt": IDL2.Int,
-    "story": IDL2.Text,
-    "settings": ProjectSettings2,
-    "pages": IDL2.Vec(Page2)
-  });
-  const http_header2 = IDL2.Record({ "value": IDL2.Text, "name": IDL2.Text });
-  const http_request_result2 = IDL2.Record({
-    "status": IDL2.Nat,
-    "body": IDL2.Vec(IDL2.Nat8),
-    "headers": IDL2.Vec(http_header2)
-  });
-  const TransformationInput2 = IDL2.Record({
-    "context": IDL2.Vec(IDL2.Nat8),
-    "response": http_request_result2
-  });
-  const TransformationOutput2 = IDL2.Record({
-    "status": IDL2.Nat,
-    "body": IDL2.Vec(IDL2.Nat8),
-    "headers": IDL2.Vec(http_header2)
-  });
-  return IDL2.Service({
-    "_devAdminGrant": IDL2.Func([], [], []),
-    "_immutableObjectStorageBlobsAreLive": IDL2.Func(
-      [IDL2.Vec(IDL2.Vec(IDL2.Nat8))],
-      [IDL2.Vec(IDL2.Bool)],
-      ["query"]
-    ),
-    "_immutableObjectStorageBlobsToDelete": IDL2.Func(
-      [],
-      [IDL2.Vec(IDL2.Vec(IDL2.Nat8))],
-      ["query"]
-    ),
-    "_immutableObjectStorageConfirmBlobDeletion": IDL2.Func(
-      [IDL2.Vec(IDL2.Vec(IDL2.Nat8))],
-      [],
-      []
-    ),
-    "_immutableObjectStorageCreateCertificate": IDL2.Func(
-      [IDL2.Text],
-      [_ImmutableObjectStorageCreateCertificateResult2],
-      []
-    ),
-    "_immutableObjectStorageRefillCashier": IDL2.Func(
-      [IDL2.Opt(_ImmutableObjectStorageRefillInformation2)],
-      [_ImmutableObjectStorageRefillResult2],
-      []
-    ),
-    "_immutableObjectStorageUpdateGatewayPrincipals": IDL2.Func([], [], []),
-    "_initializeAccessControl": IDL2.Func([], [], []),
-    "addImage": IDL2.Func([IDL2.Text, IDL2.Text, IDL2.Float64], [IDL2.Text], []),
-    "assignCallerUserRole": IDL2.Func([IDL2.Principal, UserRole2], [], []),
-    "createProject": IDL2.Func([IDL2.Text], [IDL2.Nat], []),
-    "deleteImage": IDL2.Func([IDL2.Text], [], []),
-    "deleteProject": IDL2.Func([IDL2.Text], [], []),
-    "dropFileReference": IDL2.Func([IDL2.Text], [], []),
-    "generateImagePrompt": IDL2.Func(
-      [IDL2.Text, IDL2.Text, IDL2.Text],
-      [IDL2.Text],
-      []
-    ),
-    "getCallerUserProfile": IDL2.Func([], [IDL2.Opt(UserProfile2)], ["query"]),
-    "getCallerUserRole": IDL2.Func([], [UserRole2], ["query"]),
-    "getDeploymentUrl": IDL2.Func([], [IDL2.Text], ["query"]),
-    "getFileOwner": IDL2.Func([IDL2.Text], [IDL2.Opt(IDL2.Principal)], ["query"]),
-    "getImage": IDL2.Func([IDL2.Text], [IDL2.Opt(Image2)], ["query"]),
-    "getKDPComplianceStatus": IDL2.Func(
-      [IDL2.Text],
-      [IDL2.Opt(IDL2.Bool)],
-      ["query"]
-    ),
-    "getKDPValidationReport": IDL2.Func(
-      [IDL2.Text],
-      [IDL2.Opt(KDPValidation2)],
-      ["query"]
-    ),
-    "getProject": IDL2.Func([IDL2.Text], [IDL2.Opt(Project2)], ["query"]),
-    "getUserProfile": IDL2.Func(
-      [IDL2.Principal],
-      [IDL2.Opt(UserProfile2)],
-      ["query"]
-    ),
-    "isCallerAdmin": IDL2.Func([], [IDL2.Bool], ["query"]),
-    "isSubscribed": IDL2.Func([], [IDL2.Bool], ["query"]),
-    "listImages": IDL2.Func([IDL2.Text], [IDL2.Vec(Image2)], ["query"]),
-    "listProjects": IDL2.Func([], [IDL2.Vec(Project2)], ["query"]),
-    "registerFileReference": IDL2.Func([IDL2.Text, IDL2.Text], [], []),
-    "saveCallerUserProfile": IDL2.Func([UserProfile2], [], []),
-    "setSubscription": IDL2.Func([IDL2.Principal, IDL2.Bool], [], []),
-    "transform": IDL2.Func(
-      [TransformationInput2],
-      [TransformationOutput2],
-      ["query"]
-    ),
-    "updateProject": IDL2.Func([Project2], [], []),
-    "validateKDP": IDL2.Func([IDL2.Text], [IDL2.Opt(KDPValidation2)], ["query"])
-  });
-};
-function candid_some(value) {
-  return [
-    value
-  ];
-}
-function candid_none() {
-  return [];
-}
-function record_opt_to_undefined(arg) {
-  return arg == null ? void 0 : arg;
-}
-var UserRole = /* @__PURE__ */ ((UserRole2) => {
-  UserRole2["admin"] = "admin";
-  UserRole2["user"] = "user";
-  UserRole2["guest"] = "guest";
-  return UserRole2;
-})(UserRole || {});
-class Backend {
-  constructor(actor, _uploadFile, _downloadFile, processError2) {
-    this.actor = actor;
-    this._uploadFile = _uploadFile;
-    this._downloadFile = _downloadFile;
-    this.processError = processError2;
-  }
-  async _devAdminGrant() {
-    if (this.processError) {
-      try {
-        const result = await this.actor._devAdminGrant();
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._devAdminGrant();
-      return result;
-    }
-  }
-  async _immutableObjectStorageBlobsAreLive(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor._immutableObjectStorageBlobsAreLive(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._immutableObjectStorageBlobsAreLive(arg0);
-      return result;
-    }
-  }
-  async _immutableObjectStorageBlobsToDelete() {
-    if (this.processError) {
-      try {
-        const result = await this.actor._immutableObjectStorageBlobsToDelete();
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._immutableObjectStorageBlobsToDelete();
-      return result;
-    }
-  }
-  async _immutableObjectStorageConfirmBlobDeletion(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor._immutableObjectStorageConfirmBlobDeletion(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._immutableObjectStorageConfirmBlobDeletion(arg0);
-      return result;
-    }
-  }
-  async _immutableObjectStorageCreateCertificate(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor._immutableObjectStorageCreateCertificate(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._immutableObjectStorageCreateCertificate(arg0);
-      return result;
-    }
-  }
-  async _immutableObjectStorageRefillCashier(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor._immutableObjectStorageRefillCashier(to_candid_opt_n1(this._uploadFile, this._downloadFile, arg0));
-        return from_candid__ImmutableObjectStorageRefillResult_n4(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._immutableObjectStorageRefillCashier(to_candid_opt_n1(this._uploadFile, this._downloadFile, arg0));
-      return from_candid__ImmutableObjectStorageRefillResult_n4(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async _immutableObjectStorageUpdateGatewayPrincipals() {
-    if (this.processError) {
-      try {
-        const result = await this.actor._immutableObjectStorageUpdateGatewayPrincipals();
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._immutableObjectStorageUpdateGatewayPrincipals();
-      return result;
-    }
-  }
-  async _initializeAccessControl() {
-    if (this.processError) {
-      try {
-        const result = await this.actor._initializeAccessControl();
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor._initializeAccessControl();
-      return result;
-    }
-  }
-  async addImage(arg0, arg1, arg2) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.addImage(arg0, arg1, arg2);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.addImage(arg0, arg1, arg2);
-      return result;
-    }
-  }
-  async assignCallerUserRole(arg0, arg1) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n8(this._uploadFile, this._downloadFile, arg1));
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.assignCallerUserRole(arg0, to_candid_UserRole_n8(this._uploadFile, this._downloadFile, arg1));
-      return result;
-    }
-  }
-  async createProject(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.createProject(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.createProject(arg0);
-      return result;
-    }
-  }
-  async deleteImage(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.deleteImage(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.deleteImage(arg0);
-      return result;
-    }
-  }
-  async deleteProject(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.deleteProject(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.deleteProject(arg0);
-      return result;
-    }
-  }
-  async dropFileReference(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.dropFileReference(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.dropFileReference(arg0);
-      return result;
-    }
-  }
-  async generateImagePrompt(arg0, arg1, arg2) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.generateImagePrompt(arg0, arg1, arg2);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.generateImagePrompt(arg0, arg1, arg2);
-      return result;
-    }
-  }
-  async getCallerUserProfile() {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getCallerUserProfile();
-        return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getCallerUserProfile();
-      return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async getCallerUserRole() {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getCallerUserRole();
-        return from_candid_UserRole_n11(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getCallerUserRole();
-      return from_candid_UserRole_n11(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async getDeploymentUrl() {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getDeploymentUrl();
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getDeploymentUrl();
-      return result;
-    }
-  }
-  async getFileOwner(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getFileOwner(arg0);
-        return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getFileOwner(arg0);
-      return from_candid_opt_n13(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async getImage(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getImage(arg0);
-        return from_candid_opt_n14(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getImage(arg0);
-      return from_candid_opt_n14(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async getKDPComplianceStatus(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getKDPComplianceStatus(arg0);
-        return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getKDPComplianceStatus(arg0);
-      return from_candid_opt_n6(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async getKDPValidationReport(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getKDPValidationReport(arg0);
-        return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getKDPValidationReport(arg0);
-      return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async getProject(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getProject(arg0);
-        return from_candid_opt_n19(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getProject(arg0);
-      return from_candid_opt_n19(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async getUserProfile(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.getUserProfile(arg0);
-        return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.getUserProfile(arg0);
-      return from_candid_opt_n10(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async isCallerAdmin() {
-    if (this.processError) {
-      try {
-        const result = await this.actor.isCallerAdmin();
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.isCallerAdmin();
-      return result;
-    }
-  }
-  async isSubscribed() {
-    if (this.processError) {
-      try {
-        const result = await this.actor.isSubscribed();
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.isSubscribed();
-      return result;
-    }
-  }
-  async listImages(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.listImages(arg0);
-        return from_candid_vec_n29(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.listImages(arg0);
-      return from_candid_vec_n29(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async listProjects() {
-    if (this.processError) {
-      try {
-        const result = await this.actor.listProjects();
-        return from_candid_vec_n30(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.listProjects();
-      return from_candid_vec_n30(this._uploadFile, this._downloadFile, result);
-    }
-  }
-  async registerFileReference(arg0, arg1) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.registerFileReference(arg0, arg1);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.registerFileReference(arg0, arg1);
-      return result;
-    }
-  }
-  async saveCallerUserProfile(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.saveCallerUserProfile(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.saveCallerUserProfile(arg0);
-      return result;
-    }
-  }
-  async setSubscription(arg0, arg1) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.setSubscription(arg0, arg1);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.setSubscription(arg0, arg1);
-      return result;
-    }
-  }
-  async transform(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.transform(arg0);
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.transform(arg0);
-      return result;
-    }
-  }
-  async updateProject(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.updateProject(to_candid_Project_n31(this._uploadFile, this._downloadFile, arg0));
-        return result;
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.updateProject(to_candid_Project_n31(this._uploadFile, this._downloadFile, arg0));
-      return result;
-    }
-  }
-  async validateKDP(arg0) {
-    if (this.processError) {
-      try {
-        const result = await this.actor.validateKDP(arg0);
-        return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
-      } catch (e) {
-        this.processError(e);
-        throw new Error("unreachable");
-      }
-    } else {
-      const result = await this.actor.validateKDP(arg0);
-      return from_candid_opt_n18(this._uploadFile, this._downloadFile, result);
-    }
-  }
-}
-function from_candid_CoverElement_n24(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n25(_uploadFile, _downloadFile, value);
-}
-function from_candid_CoverSpec_n22(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n23(_uploadFile, _downloadFile, value);
-}
-function from_candid_Image_n15(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n16(_uploadFile, _downloadFile, value);
-}
-function from_candid_Page_n27(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n28(_uploadFile, _downloadFile, value);
-}
-function from_candid_Project_n20(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n21(_uploadFile, _downloadFile, value);
-}
-function from_candid_UserRole_n11(_uploadFile, _downloadFile, value) {
-  return from_candid_variant_n12(_uploadFile, _downloadFile, value);
-}
-function from_candid__ImmutableObjectStorageRefillResult_n4(_uploadFile, _downloadFile, value) {
-  return from_candid_record_n5(_uploadFile, _downloadFile, value);
-}
-function from_candid_opt_n10(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
-}
-function from_candid_opt_n13(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
-}
-function from_candid_opt_n14(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : from_candid_Image_n15(_uploadFile, _downloadFile, value[0]);
-}
-function from_candid_opt_n17(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
-}
-function from_candid_opt_n18(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
-}
-function from_candid_opt_n19(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : from_candid_Project_n20(_uploadFile, _downloadFile, value[0]);
-}
-function from_candid_opt_n6(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
-}
-function from_candid_opt_n7(_uploadFile, _downloadFile, value) {
-  return value.length === 0 ? null : value[0];
-}
-function from_candid_record_n16(_uploadFile, _downloadFile, value) {
-  return {
-    id: value.id,
-    dpi: value.dpi,
-    owner: value.owner,
-    path: value.path,
-    projectId: value.projectId,
-    uploaded: value.uploaded,
-    pageId: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.pageId))
-  };
-}
-function from_candid_record_n21(_uploadFile, _downloadFile, value) {
-  return {
-    id: value.id,
-    kdpValidation: value.kdpValidation,
-    title: value.title,
-    owner: value.owner,
-    createdAt: value.createdAt,
-    cover: from_candid_CoverSpec_n22(_uploadFile, _downloadFile, value.cover),
-    updatedAt: value.updatedAt,
-    story: value.story,
-    settings: value.settings,
-    pages: from_candid_vec_n26(_uploadFile, _downloadFile, value.pages)
-  };
-}
-function from_candid_record_n23(_uploadFile, _downloadFile, value) {
-  return {
-    front: from_candid_CoverElement_n24(_uploadFile, _downloadFile, value.front),
-    back: from_candid_CoverElement_n24(_uploadFile, _downloadFile, value.back),
-    spine: value.spine,
-    bleed: value.bleed,
-    dimensions: value.dimensions
-  };
-}
-function from_candid_record_n25(_uploadFile, _downloadFile, value) {
-  return {
-    text: value.text,
-    layout: value.layout,
-    imageUrl: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.imageUrl))
-  };
-}
-function from_candid_record_n28(_uploadFile, _downloadFile, value) {
-  return {
-    text: value.text,
-    pageNumber: value.pageNumber,
-    layout: value.layout,
-    imageUrl: record_opt_to_undefined(from_candid_opt_n17(_uploadFile, _downloadFile, value.imageUrl))
-  };
-}
-function from_candid_record_n5(_uploadFile, _downloadFile, value) {
-  return {
-    success: record_opt_to_undefined(from_candid_opt_n6(_uploadFile, _downloadFile, value.success)),
-    topped_up_amount: record_opt_to_undefined(from_candid_opt_n7(_uploadFile, _downloadFile, value.topped_up_amount))
-  };
-}
-function from_candid_variant_n12(_uploadFile, _downloadFile, value) {
-  return "admin" in value ? "admin" : "user" in value ? "user" : "guest" in value ? "guest" : value;
-}
-function from_candid_vec_n26(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_Page_n27(_uploadFile, _downloadFile, x3));
-}
-function from_candid_vec_n29(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_Image_n15(_uploadFile, _downloadFile, x3));
-}
-function from_candid_vec_n30(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => from_candid_Project_n20(_uploadFile, _downloadFile, x3));
-}
-function to_candid_CoverElement_n35(_uploadFile, _downloadFile, value) {
-  return to_candid_record_n36(_uploadFile, _downloadFile, value);
-}
-function to_candid_CoverSpec_n33(_uploadFile, _downloadFile, value) {
-  return to_candid_record_n34(_uploadFile, _downloadFile, value);
-}
-function to_candid_Page_n38(_uploadFile, _downloadFile, value) {
-  return to_candid_record_n39(_uploadFile, _downloadFile, value);
-}
-function to_candid_Project_n31(_uploadFile, _downloadFile, value) {
-  return to_candid_record_n32(_uploadFile, _downloadFile, value);
-}
-function to_candid_UserRole_n8(_uploadFile, _downloadFile, value) {
-  return to_candid_variant_n9(_uploadFile, _downloadFile, value);
-}
-function to_candid__ImmutableObjectStorageRefillInformation_n2(_uploadFile, _downloadFile, value) {
-  return to_candid_record_n3(_uploadFile, _downloadFile, value);
-}
-function to_candid_opt_n1(_uploadFile, _downloadFile, value) {
-  return value === null ? candid_none() : candid_some(to_candid__ImmutableObjectStorageRefillInformation_n2(_uploadFile, _downloadFile, value));
-}
-function to_candid_record_n3(_uploadFile, _downloadFile, value) {
-  return {
-    proposed_top_up_amount: value.proposed_top_up_amount ? candid_some(value.proposed_top_up_amount) : candid_none()
-  };
-}
-function to_candid_record_n32(_uploadFile, _downloadFile, value) {
-  return {
-    id: value.id,
-    kdpValidation: value.kdpValidation,
-    title: value.title,
-    owner: value.owner,
-    createdAt: value.createdAt,
-    cover: to_candid_CoverSpec_n33(_uploadFile, _downloadFile, value.cover),
-    updatedAt: value.updatedAt,
-    story: value.story,
-    settings: value.settings,
-    pages: to_candid_vec_n37(_uploadFile, _downloadFile, value.pages)
-  };
-}
-function to_candid_record_n34(_uploadFile, _downloadFile, value) {
-  return {
-    front: to_candid_CoverElement_n35(_uploadFile, _downloadFile, value.front),
-    back: to_candid_CoverElement_n35(_uploadFile, _downloadFile, value.back),
-    spine: value.spine,
-    bleed: value.bleed,
-    dimensions: value.dimensions
-  };
-}
-function to_candid_record_n36(_uploadFile, _downloadFile, value) {
-  return {
-    text: value.text,
-    layout: value.layout,
-    imageUrl: value.imageUrl ? candid_some(value.imageUrl) : candid_none()
-  };
-}
-function to_candid_record_n39(_uploadFile, _downloadFile, value) {
-  return {
-    text: value.text,
-    pageNumber: value.pageNumber,
-    layout: value.layout,
-    imageUrl: value.imageUrl ? candid_some(value.imageUrl) : candid_none()
-  };
-}
-function to_candid_variant_n9(_uploadFile, _downloadFile, value) {
-  return value == "admin" ? {
-    admin: null
-  } : value == "user" ? {
-    user: null
-  } : value == "guest" ? {
-    guest: null
-  } : value;
-}
-function to_candid_vec_n37(_uploadFile, _downloadFile, value) {
-  return value.map((x3) => to_candid_Page_n38(_uploadFile, _downloadFile, x3));
-}
-function createActor(canisterId, _uploadFile, _downloadFile, options = {}) {
-  const agent = options.agent || HttpAgent.createSync({
-    ...options.agentOptions
-  });
-  if (options.agent && options.agentOptions) {
-    console.warn("Detected both agent and agentOptions passed to createActor. Ignoring agentOptions and proceeding with the provided agent.");
-  }
-  const actor = Actor.createActor(idlFactory, {
-    agent,
-    canisterId,
-    ...options.actorOptions
-  });
-  return new Backend(actor, _uploadFile, _downloadFile, options.processError);
-}
-function useActor$1() {
-  return useActor$2(createActor);
-}
-function useActor() {
-  const baseActor = useActor$1();
-  const { identity, isInitializing } = useInternetIdentity();
-  const isAuthenticated = !!identity && !identity.getPrincipal().isAnonymous();
-  const isIdentityReady = !isInitializing;
-  const isInitialized = isIdentityReady && !!baseActor.actor && !baseActor.isFetching;
-  return {
-    actor: baseActor.actor,
-    isFetching: baseActor.isFetching,
-    isInitialized,
-    isAuthenticated
-  };
-}
 function Header$1() {
   const navigate = useNavigate();
   const { login, clear, loginStatus, identity } = useInternetIdentity();
@@ -37623,6 +37695,37 @@ function Header$1() {
   ] }) });
 }
 function Layout() {
+  const { actor, isInitialized } = useActor();
+  const initializedForActorRef = reactExports.useRef(null);
+  reactExports.useEffect(() => {
+    if (!isInitialized || !actor || initializedForActorRef.current === actor) {
+      return;
+    }
+    initializedForActorRef.current = actor;
+    const actorAsAny = actor;
+    if (typeof actorAsAny.initializeAccessControl === "function") {
+      (async () => {
+        try {
+          console.log(
+            "[Layout] Calling initializeAccessControl on actor ready"
+          );
+          await actorAsAny.initializeAccessControl();
+          console.log(
+            "[Layout] initializeAccessControl completed successfully"
+          );
+        } catch (err) {
+          console.warn(
+            "[Layout] initializeAccessControl silently failed:",
+            err
+          );
+        }
+      })();
+    } else {
+      console.log(
+        "[Layout] initializeAccessControl not available on canister (older version) — skipping"
+      );
+    }
+  }, [isInitialized, actor]);
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     "div",
     {
@@ -43178,7 +43281,7 @@ function KDPEducationalPanel() {
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs(AccordionItem, { value: "image-quality", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(AccordionTrigger, { className: "text-sm", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Image$2, { className: "h-4 w-4" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Image$1, { className: "h-4 w-4" }),
             "Image Quality (DPI)"
           ] }) }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(AccordionContent, { className: "space-y-2 text-sm text-muted-foreground", children: [
@@ -43765,7 +43868,7 @@ function requireActor(actorState, operation) {
 }
 function safeCall(operation, fn, context) {
   return fn().catch((error) => {
-    const errorMsg = (error == null ? void 0 : error.message) || String(error);
+    const errorMsg = error instanceof Error ? error.message : String(error);
     const timestamp = (/* @__PURE__ */ new Date()).toISOString();
     console.error(`[safeCall:${operation}] Error caught:`, {
       operation,
@@ -43779,7 +43882,7 @@ function safeCall(operation, fn, context) {
         `${operation}: Please log in with Internet Identity to perform this action.`
       );
     }
-    if (errorMsg.includes("reject code 5") || errorMsg.includes("code: 5")) {
+    if (errorMsg.includes("reject code 5") || errorMsg.includes("code: 5") || errorMsg.includes("Canister Error") || errorMsg.includes("REJECT_CODE_5")) {
       console.error(
         `[safeCall:${operation}] ❌ REJECT CODE 5 (Canister Error)`
       );
@@ -55794,7 +55897,7 @@ function(t2) {
   var h2 = l2.getContext("2d");
   h2.fillStyle = "#fff", h2.fillRect(0, 0, l2.width, l2.height);
   var f2 = { ignoreMouse: true, ignoreAnimation: true, ignoreDimensions: true }, d2 = this;
-  return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-DFC03EoH.js"), true ? [] : void 0)).catch(function(t3) {
+  return (i.canvg ? Promise.resolve(i.canvg) : __vitePreload(() => import("./index.es-B8GaO28A.js"), true ? [] : void 0)).catch(function(t3) {
     return Promise.reject(new Error("Could not load canvg: " + t3));
   }).then(function(t3) {
     return t3.default ? t3.default : t3;
@@ -56805,7 +56908,7 @@ function ExportPage() {
             }
           )
         ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "Generate print-ready PDFs for Amazon KDP" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "Generate and download print-ready PDFs for Amazon KDP — free, no payment required" })
       ] })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-6 lg:grid-cols-3", children: [
@@ -59581,7 +59684,7 @@ function LandingPage() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "block bg-gradient-to-r from-terracotta-500 via-blush-400 to-terracotta-600 bg-clip-text text-transparent", children: "Children's Books" })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "fade-in mx-auto mt-4 max-w-md font-whimsy text-2xl text-terracotta-400 md:text-3xl", children: "Make your child the hero of their own story" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "fade-in mx-auto mt-4 max-w-xl text-lg leading-relaxed text-cream-700", children: "Write your story, add beautiful AI illustrations, and publish a real book on Amazon KDP — all from your browser. It's that simple." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "fade-in mx-auto mt-4 max-w-xl text-lg leading-relaxed text-cream-700", children: "Write your story, add beautiful AI illustrations, and download print-ready Amazon KDP files — all from your browser, completely free." }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "fade-in-up mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs(
             Button,
@@ -59591,7 +59694,7 @@ function LandingPage() {
               onClick: () => navigate({ to: "/home" }),
               "data-ocid": "landing-hero-cta",
               children: [
-                "Start Creating Free",
+                "Start Creating — It's Free",
                 /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
               ]
             }
@@ -59612,8 +59715,8 @@ function LandingPage() {
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-12 flex items-center justify-center gap-6 text-sm text-cream-600 fade-in", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Shield, { className: "h-4 w-4 text-sage-500" }),
-            "Secure & Private"
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Gift, { className: "h-4 w-4 text-sage-500" }),
+            "100% Free"
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "h-4 w-px bg-cream-300" }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "flex items-center gap-1.5", children: [
@@ -59653,15 +59756,15 @@ function LandingPage() {
         {
           icon: FileDown,
           emoji: "3",
-          title: "Export KDP Files",
-          desc: "One click generates your interior PDF and full-wrap cover — perfectly formatted for Amazon KDP.",
+          title: "Download KDP Files",
+          desc: "One click generates your interior PDF and full-wrap cover — perfectly formatted for Amazon KDP, free to download.",
           color: "bg-blush-50 text-blush-500 border-blush-100"
         },
         {
           icon: CircleCheckBig,
           emoji: "4",
           title: "Publish on Amazon",
-          desc: "Upload your files to KDP, set your price, and your book is available worldwide.",
+          desc: "Upload to your own KDP account, set your price, and keep 100% of your rights and royalties.",
           color: "bg-cream-100 text-cream-700 border-cream-200"
         }
       ].map((step, i2) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -59719,8 +59822,8 @@ function LandingPage() {
         },
         {
           icon: FileDown,
-          title: "Real PDF Export",
-          desc: "Not a mockup — real files you can upload directly to KDP and hold in your hands.",
+          title: "Free PDF Downloads",
+          desc: "Not a mockup — real print-ready files you download for free and upload straight to KDP.",
           accent: "terracotta"
         },
         {
@@ -59753,21 +59856,22 @@ function LandingPage() {
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-boho-warm py-20", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto max-w-md px-4 text-center", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-3xl", children: "🌻" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-3 font-display text-3xl font-bold text-cream-900", children: "Simple, Happy Pricing" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-cream-600", children: "Try free. Subscribe when you're ready to export and publish." }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-3 font-display text-3xl font-bold text-cream-900", children: "Completely Free" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-cream-600", children: "Build, preview, and download your print-ready KDP files for free. No subscription, no checkout, no credit card." }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-10 overflow-hidden rounded-3xl border-2 border-terracotta-200 bg-white p-8 shadow-boho-lg", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-full mx-auto mb-4 w-fit bg-sage-50 px-4 py-1 text-sm font-semibold text-sage-700", children: "Creator Plan" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "rounded-full mx-auto mb-4 w-fit bg-sage-50 px-4 py-1 text-sm font-semibold text-sage-700", children: "Every Creator" }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "font-display text-6xl font-bold text-cream-900", children: [
-          "$19.99",
-          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xl font-normal text-cream-500", children: "/book" })
+          "$0",
+          /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xl font-normal text-cream-500", children: "/forever" })
         ] }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "my-6 h-px w-full bg-gradient-to-r from-transparent via-cream-300 to-transparent" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-3 text-left", children: [
           "Unlimited book projects",
           "AI-powered illustrations",
-          "KDP-ready PDF export",
-          "Full-wrap cover builder",
-          "Cancel anytime"
+          "Free preview of every page",
+          "Print-ready KDP downloads — free",
+          "Publish under your own KDP account",
+          "Keep 100% of your rights and royalties"
         ].map((item) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
           "li",
           {
@@ -59784,13 +59888,40 @@ function LandingPage() {
           {
             className: "mt-8 w-full rounded-full bg-terracotta-500 py-6 text-base font-bold shadow-boho hover:bg-terracotta-600 hover:shadow-boho-lg",
             size: "lg",
-            onClick: () => navigate({ to: "/subscribe" }),
-            "data-ocid": "landing-subscribe-btn",
-            children: "Subscribe Now"
+            onClick: () => navigate({ to: "/home" }),
+            "data-ocid": "landing-free-start-btn",
+            children: "Start Building Free"
           }
         ),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-xs text-cream-500", children: "Secure checkout via Stripe" })
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-xs text-cream-500", children: "No payment details required — ever" })
       ] })
+    ] }) }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-boho-section py-20", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto max-w-2xl px-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-3xl", children: "💬" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-3 font-display text-3xl font-bold text-cream-900 md:text-4xl", children: "Questions, Answered" })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-12 space-y-4", children: [
+        {
+          q: "How much does Bamm Book Builder cost?",
+          a: "Nothing. Building, previewing, and downloading your print-ready Amazon KDP files is completely free — there's no subscription, no per-book fee, and no checkout step."
+        },
+        {
+          q: "Do I need a credit card to download my book?",
+          a: "No. Finish your book and download the interior and full-wrap cover PDFs straight away. We never ask for payment details."
+        },
+        {
+          q: "Who owns the book I create?",
+          a: "You do. You publish under your own Amazon KDP account and keep 100% of your rights and royalties. We take no cut."
+        },
+        {
+          q: "What do I get when I download?",
+          a: "A print-ready interior PDF and a full-wrap cover PDF, formatted to Amazon KDP's print specifications with the right trim size, bleed, and spine width."
+        }
+      ].map((item) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "boho-card text-left", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-base font-semibold text-cream-900", children: item.q }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-2 text-sm leading-relaxed text-cream-600", children: item.a })
+      ] }, item.q)) })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("section", { className: "relative overflow-hidden bg-cream-900 py-20 text-center", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "pointer-events-none absolute -left-10 -top-10 h-48 w-48 rounded-full bg-terracotta-500/10 blur-3xl" }),
@@ -59798,7 +59929,7 @@ function LandingPage() {
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container relative mx-auto px-4", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-4xl", children: "💖" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "mt-4 font-display text-3xl font-bold text-cream-100 md:text-4xl", children: "Ready to bring your story to life?" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-cream-400", children: "Start building your book today — no credit card required to explore." }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-cream-400", children: "Build it, preview it, and download your print-ready KDP files — all free." }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs(
           Button,
           {
@@ -63618,7 +63749,7 @@ function ProjectEditorPage() {
                     "Page ",
                     index2 + 1
                   ] }),
-                  page.imageUrl && /* @__PURE__ */ jsxRuntimeExports.jsx(Image$2, { className: "h-4 w-4 text-primary" })
+                  page.imageUrl && /* @__PURE__ */ jsxRuntimeExports.jsx(Image$1, { className: "h-4 w-4 text-primary" })
                 ] }),
                 /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "line-clamp-2 text-xs text-muted-foreground", children: page.text || "Empty page" })
               ]
@@ -63655,7 +63786,7 @@ function PageImageUpload({
         className: "h-full w-full object-contain"
       }
     ) }) : /* @__PURE__ */ jsxRuntimeExports.jsx(PageCanvas, { trimSize: "8.5x8.5", bleed: true, showGuides: true, children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-full w-full items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Image$2, { className: "mx-auto mb-2 h-8 w-8 text-muted-foreground" }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Image$1, { className: "mx-auto mb-2 h-8 w-8 text-muted-foreground" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-muted-foreground", children: "No image uploaded" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground", children: "300 DPI recommended" })
     ] }) }) }),
@@ -63670,377 +63801,6 @@ function PageImageUpload({
     ),
     /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground", children: 'Recommended: 2550×2550 pixels or higher for 300 DPI at 8.5×8.5". Lower resolution images will show a warning but can still be used.' })
   ] });
-}
-const BILLING_SERVER_URL = "http://localhost:4002";
-const MOCK_ACTIVE = {
-  hasSubscription: true,
-  status: "active",
-  isActive: true
-};
-async function checkSubscription(userPrincipal) {
-  {
-    console.warn(
-      "[TEST MODE] Stripe subscription bypass active — returning mock active subscription for principal:",
-      userPrincipal
-    );
-    return MOCK_ACTIVE;
-  }
-}
-async function createCheckoutSession(userPrincipal, successUrl, cancelUrl) {
-  const response = await fetch(
-    `${BILLING_SERVER_URL}/api/create-checkout-session`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ userPrincipal, successUrl, cancelUrl })
-    }
-  );
-  if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-  return response.json();
-}
-async function createEmailCheckoutSession(email, successUrl, cancelUrl) {
-  const response = await fetch(
-    `${BILLING_SERVER_URL}/api/create-checkout-session`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, successUrl, cancelUrl })
-    }
-  );
-  if (!response.ok) {
-    const err = await response.json().catch(() => ({}));
-    throw new Error(
-      err.error || `HTTP error! status: ${response.status}`
-    );
-  }
-  return response.json();
-}
-function SubscribePage() {
-  const navigate = useNavigate();
-  const { identity, loginStatus } = useInternetIdentity();
-  const { actor } = useActor$1();
-  const [subscriptionStatus, setSubscriptionStatus] = reactExports.useState(null);
-  const [isLoading, setIsLoading] = reactExports.useState(true);
-  const [isCreatingSession, setIsCreatingSession] = reactExports.useState(false);
-  const [isClaimingAdmin, setIsClaimingAdmin] = reactExports.useState(false);
-  const [email, setEmail] = reactExports.useState("");
-  const isAuthenticated = !!identity;
-  const userPrincipal = identity == null ? void 0 : identity.getPrincipal().toString();
-  reactExports.useEffect(() => {
-    async function fetchSubscriptionStatus() {
-      if (!isAuthenticated || !userPrincipal) {
-        setIsLoading(false);
-        return;
-      }
-      setIsLoading(true);
-      try {
-        const status = await checkSubscription(userPrincipal);
-        setSubscriptionStatus(status);
-      } catch {
-        ue$1.error("Failed to check subscription status");
-      } finally {
-        setIsLoading(false);
-      }
-    }
-    fetchSubscriptionStatus();
-  }, [isAuthenticated, userPrincipal]);
-  const handlePrincipalCheckout = async () => {
-    if (!userPrincipal) return;
-    setIsCreatingSession(true);
-    try {
-      const baseUrl = window.location.origin;
-      const session = await createCheckoutSession(
-        userPrincipal,
-        `${baseUrl}/subscription-success`,
-        `${baseUrl}/subscribe`
-      );
-      window.location.href = session.url;
-    } catch {
-      ue$1.error("Failed to start checkout. Please try again.");
-      setIsCreatingSession(false);
-    }
-  };
-  const handleEmailCheckout = async () => {
-    const trimmed = email.trim();
-    if (!trimmed) {
-      ue$1.error("Please enter your email address");
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      ue$1.error("Please enter a valid email address");
-      return;
-    }
-    setIsCreatingSession(true);
-    try {
-      const baseUrl = window.location.origin;
-      const session = await createEmailCheckoutSession(
-        trimmed,
-        `${baseUrl}/subscription-success`,
-        `${baseUrl}/subscribe`
-      );
-      window.location.href = session.url;
-    } catch {
-      ue$1.error("Failed to start checkout. Please try again.");
-      setIsCreatingSession(false);
-    }
-  };
-  const formatDate = (timestamp) => new Date(timestamp).toLocaleDateString("en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric"
-  });
-  const handleDevAdminGrant = async () => {
-    if (!actor || !isAuthenticated) return;
-    setIsClaimingAdmin(true);
-    try {
-      await actor._devAdminGrant();
-      ue$1.success(
-        "Admin access granted! Refresh to see updated permissions."
-      );
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      ue$1.error(`Failed to claim admin: ${msg}`);
-    } finally {
-      setIsClaimingAdmin(false);
-    }
-  };
-  if (isAuthenticated && (subscriptionStatus == null ? void 0 : subscriptionStatus.isActive)) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-page", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        Button,
-        {
-          variant: "ghost",
-          onClick: () => navigate({ to: "/home" }),
-          className: "subscribe-back",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "mr-2 h-4 w-4" }),
-            "Back"
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(Card, { className: "subscribe-card subscribe-card-active", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(CardHeader, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-8 w-8 text-green-600" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(CardTitle, { className: "font-display text-2xl", children: "Active Subscription" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(CardDescription, { children: "You have full access to all features" })
-          ] })
-        ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(CardContent, { className: "space-y-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-2", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between py-2 border-b", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "Status" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium capitalize", children: subscriptionStatus.status })
-          ] }),
-          subscriptionStatus.startDate && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between py-2 border-b", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "Started" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium", children: formatDate(subscriptionStatus.startDate) })
-          ] }),
-          subscriptionStatus.endDate && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex justify-between py-2", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-muted-foreground", children: "Renews" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-medium", children: formatDate(subscriptionStatus.endDate) })
-          ] })
-        ] }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(CardFooter, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-          Button,
-          {
-            variant: "outline",
-            onClick: () => navigate({ to: "/home" }),
-            className: "w-full",
-            children: "Go to Dashboard"
-          }
-        ) })
-      ] })
-    ] });
-  }
-  if (isAuthenticated && (loginStatus === "initializing" || isLoading || isCreatingSession)) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "subscribe-page", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-loading", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        LoaderCircle,
-        {
-          className: "h-10 w-10 animate-spin",
-          style: { color: "#7a6c5d" }
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: isCreatingSession ? "Starting Stripe checkout..." : "Loading..." })
-    ] }) });
-  }
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-page", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      Button,
-      {
-        variant: "ghost",
-        onClick: () => navigate({ to: "/" }),
-        className: "subscribe-back",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowLeft, { className: "mr-2 h-4 w-4" }),
-          "Back"
-        ]
-      }
-    ),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-header", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { children: "Start Publishing Today" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: "One simple plan. No hidden fees. Cancel anytime." })
-    ] }),
-    (subscriptionStatus == null ? void 0 : subscriptionStatus.hasSubscription) && !subscriptionStatus.isActive && /* @__PURE__ */ jsxRuntimeExports.jsxs(Alert, { className: "subscribe-alert", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(CircleX, { className: "h-4 w-4" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(AlertDescription, { children: [
-        "Your subscription is currently ",
-        subscriptionStatus.status,
-        ". Subscribe again to regain access."
-      ] })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-card", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-price-section", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "subscribe-price", children: "$19.99" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "subscribe-price-period", children: "/book" })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "subscribe-features", children: [
-        "Unlimited book projects",
-        "AI-powered illustration prompts",
-        "KDP-ready PDF export",
-        "Priority support",
-        "Cancel anytime"
-      ].map((feature, i2) => (
-        // biome-ignore lint/suspicious/noArrayIndexKey: static list
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { size: 18 }),
-          feature
-        ] }, i2)
-      )) }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-checkout-section", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-email-field", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Label, { htmlFor: "checkout-email", className: "subscribe-label", children: "Your email address" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            Input,
-            {
-              id: "checkout-email",
-              type: "email",
-              placeholder: "you@example.com",
-              value: email,
-              onChange: (e) => setEmail(e.target.value),
-              onKeyDown: (e) => {
-                if (e.key === "Enter") handleEmailCheckout();
-              },
-              className: "subscribe-input",
-              disabled: isCreatingSession,
-              "data-ocid": "subscribe-email-input"
-            }
-          )
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "button",
-          {
-            type: "button",
-            className: "subscribe-cta",
-            onClick: handleEmailCheckout,
-            disabled: isCreatingSession || !email.trim(),
-            "data-ocid": "subscribe-cta-btn",
-            children: isCreatingSession ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { size: 18, className: "animate-spin" }),
-              "Starting checkout..."
-            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(CreditCard, { size: 18 }),
-              "Subscribe Now — $19.99/book"
-            ] })
-          }
-        ),
-        isAuthenticated && userPrincipal && /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          "button",
-          {
-            type: "button",
-            className: "subscribe-cta",
-            style: { marginTop: "0.5rem", background: "#5a9a60" },
-            onClick: handlePrincipalCheckout,
-            disabled: isCreatingSession,
-            children: [
-              isCreatingSession ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { size: 18, className: "animate-spin" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(CreditCard, { size: 18 }),
-              "Subscribe with your Internet Identity"
-            ]
-          }
-        )
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "subscribe-note", children: "Secure checkout powered by Stripe" })
-    ] }),
-    isAuthenticated && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "subscribe-dev-section", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "subscribe-dev-label", children: "⚙️ Dev mode only" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "button",
-        {
-          type: "button",
-          className: "subscribe-dev-btn",
-          onClick: handleDevAdminGrant,
-          disabled: isClaimingAdmin || !actor,
-          "data-ocid": "dev-claim-admin-btn",
-          children: isClaimingAdmin ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { size: 14, className: "animate-spin" }),
-            " Claiming..."
-          ] }) : "Dev: Claim Admin Access"
-        }
-      )
-    ] })
-  ] });
-}
-function SubscriptionSuccessPage() {
-  const navigate = useNavigate();
-  reactExports.useEffect(() => {
-    ue$1.success("Welcome to the BAM family!");
-  }, []);
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex min-h-[70vh] items-center justify-center px-4 py-10", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "w-full max-w-md text-center fade-in", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative mx-auto mb-6 flex h-24 w-24 items-center justify-center", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "div",
-        {
-          className: "absolute -left-2 -top-2 h-4 w-4 rounded-full bg-terracotta-200 animate-float",
-          style: { animationDelay: "0s" }
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "div",
-        {
-          className: "absolute -right-3 top-2 h-3 w-3 rounded-full bg-sage-200 animate-float",
-          style: { animationDelay: "0.5s" }
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        "div",
-        {
-          className: "absolute -bottom-1 left-0 h-3.5 w-3.5 rounded-full bg-blush-200 animate-float",
-          style: { animationDelay: "1s" }
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex h-20 w-20 items-center justify-center rounded-full bg-sage-100 shadow-boho", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CircleCheckBig, { className: "h-10 w-10 text-sage-600" }) })
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-3xl font-bold text-cream-900", children: "You're All Set!" }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "mt-3 text-lg text-cream-700", children: "Your subscription is active. Time to create something magical." }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 inline-flex items-center gap-1.5 rounded-full bg-sage-50 px-4 py-1.5 text-sm font-semibold text-sage-700", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "h-3.5 w-3.5 fill-sage-400 text-sage-400" }),
-      "Full access to all features"
-    ] }),
-    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8 space-y-3", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        Button,
-        {
-          onClick: () => navigate({ to: "/home" }),
-          size: "lg",
-          className: "w-full gap-2 rounded-full bg-terracotta-500 py-6 text-base font-bold shadow-boho hover:bg-terracotta-600 hover:shadow-boho-lg",
-          "data-ocid": "success-start-creating-btn",
-          children: [
-            "Start Creating",
-            /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "h-4 w-4" })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(
-        Button,
-        {
-          onClick: () => navigate({ to: "/subscribe" }),
-          variant: "ghost",
-          className: "w-full rounded-full text-cream-600 hover:text-cream-800",
-          children: "View Subscription Details"
-        }
-      )
-    ] })
-  ] }) });
 }
 function safeStringify(value, space) {
   return JSON.stringify(
@@ -64824,7 +64584,7 @@ function TestPage() {
       case "page":
         return /* @__PURE__ */ jsxRuntimeExports.jsx(FileCheck, { className: "h-5 w-5" });
       case "image":
-        return /* @__PURE__ */ jsxRuntimeExports.jsx(Image$2, { className: "h-5 w-5" });
+        return /* @__PURE__ */ jsxRuntimeExports.jsx(Image$1, { className: "h-5 w-5" });
       case "export":
         return /* @__PURE__ */ jsxRuntimeExports.jsx(Download, { className: "h-5 w-5" });
       case "validation":
@@ -65075,7 +64835,7 @@ function DevAdminPanel() {
         "Dev Admin Backdoor",
         /* @__PURE__ */ jsxRuntimeExports.jsx(Badge, { variant: "secondary", className: "text-xs", children: "TESTING ONLY" })
       ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(CardDescription, { children: "Temporary admin access while Stripe billing is being set up. Remove before production launch." })
+      /* @__PURE__ */ jsxRuntimeExports.jsx(CardDescription, { children: "Temporary admin access for testing. Remove before production launch." })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs(CardContent, { className: "space-y-4", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid gap-3 text-sm", children: [
@@ -65177,16 +64937,6 @@ const exportRoute = createRoute({
   path: "/project/$projectId/export",
   component: ExportPage
 });
-const subscribeRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/subscribe",
-  component: SubscribePage
-});
-const subscriptionSuccessRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: "/subscription-success",
-  component: SubscriptionSuccessPage
-});
 const testRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/test",
@@ -65198,8 +64948,6 @@ const routeTree = rootRoute.addChildren([
   projectEditorRoute,
   coverBuilderRoute,
   exportRoute,
-  subscribeRoute,
-  subscriptionSuccessRoute,
   testRoute
 ]);
 const router = createRouter({ routeTree });
@@ -65208,7 +64956,12 @@ const queryClient$1 = new QueryClient({
     queries: {
       retry: 1,
       refetchOnWindowFocus: false,
-      staleTime: 3e4
+      // 60 seconds stale time: prevents queries from being marked stale and
+      // re-fetched immediately when navigating between pages. This is the
+      // key guard against the "listProjects works then fails after navigation"
+      // race condition — a query that already succeeded won't re-fire during
+      // the brief window when isFetching flickers during a route transition.
+      staleTime: 6e4
     }
   }
 });
