@@ -1,4 +1,4 @@
-import { c as commonjsGlobal, _ as _typeof$1, g as getDefaultExportFromCjs } from "./index-BQ8l2Q3m.js";
+import { c as commonjsGlobal, _ as _typeof$1, g as getDefaultExportFromCjs } from "./index-Dsy1sC7Z.js";
 var check = function(it) {
   return it && it.Math === Math && it;
 };

@@ -230,7 +230,8 @@ export default function ExportPage() {
               />
             </div>
             <p className="text-sm text-muted-foreground">
-              Generate print-ready PDFs for Amazon KDP
+              Generate and download print-ready PDFs for Amazon KDP — free, no
+              payment required
             </p>
           </div>
         </div>

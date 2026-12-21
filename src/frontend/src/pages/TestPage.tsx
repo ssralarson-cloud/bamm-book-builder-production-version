@@ -345,7 +345,7 @@ export default function TestPage() {
 
 // ─── Dev Admin Backdoor Panel ────────────────────────────────────────────────
 // Temporary panel for testing — allows the first logged-in user to claim admin.
-// Remove when Stripe billing is live and admin is managed via canister.
+// Remove once admin roles are managed entirely via the canister.
 
 function DevAdminPanel() {
   const { actor, isInitialized, isAuthenticated } = useActor();
@@ -412,8 +412,7 @@ function DevAdminPanel() {
           </Badge>
         </CardTitle>
         <CardDescription>
-          Temporary admin access while Stripe billing is being set up. Remove
-          before production launch.
+          Temporary admin access for testing. Remove before production launch.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

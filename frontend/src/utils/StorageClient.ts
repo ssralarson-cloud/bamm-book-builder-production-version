@@ -1,4 +1,4 @@
-import { HttpAgent, isV3ResponseBody } from '@icp-sdk/core/agent';
+import { HttpAgent } from '@icp-sdk/core/agent';
 import { IDL } from '@icp-sdk/core/candid';
 
 type Headers = Record<string, string>;
@@ -441,9 +441,11 @@ export class StorageClient {
             arg: args
         });
         const respone = result.response.body;
-        if (isV3ResponseBody(respone)) {
-            console.log('Certificate:', respone.certificate);
-            return respone.certificate;
+        // Structural check instead of the SDK's isV3ResponseBody guard, which
+        // @icp-sdk/core stopped exporting after 5.2.
+        if (respone && typeof respone === 'object' && 'certificate' in respone) {
+            const { certificate } = respone as unknown as { certificate: ArrayBuffer | Uint8Array };
+            return certificate instanceof Uint8Array ? certificate : new Uint8Array(certificate);
         }
         throw new Error('Expected v3 response body');
     }
