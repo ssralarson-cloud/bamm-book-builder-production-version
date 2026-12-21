@@ -1,5 +1,5 @@
 import { backendInterface, FileReference } from '../backend';
-import { HttpAgent, isV3ResponseBody } from '@dfinity/agent';
+import { HttpAgent } from '@dfinity/agent';
 import { IDL } from '@dfinity/candid';
 
 type Headers = Record<string, string>;
@@ -443,9 +443,11 @@ export class StorageClient {
             arg: args
         });
         const respone = result.response.body;
-        if (isV3ResponseBody(respone)) {
-            console.log('Certificate:', respone.certificate);
-            return respone.certificate;
+        // Structural check instead of the SDK's isV3ResponseBody guard, which
+        // @dfinity/agent stopped exporting after 2.1.
+        if (respone && typeof respone === 'object' && 'certificate' in respone) {
+            const { certificate } = respone as unknown as { certificate: ArrayBuffer | Uint8Array };
+            return certificate instanceof Uint8Array ? certificate : new Uint8Array(certificate);
         }
         throw new Error('Expected v3 response body');
     }
